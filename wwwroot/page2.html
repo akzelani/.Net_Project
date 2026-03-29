@@ -1,0 +1,78 @@
+﻿<div class="card shadow-sm border-0">
+    <div class="card-header bg-dark text-white d-flex justify-content-between align-items-center py-3">
+        <div class="d-flex align-items-center">
+            <i class="bi bi-cash-stack me-2"></i>
+            <h4 class="mb-0">Payroll Management</h4>
+        </div>
+        <div>
+            <button class="btn btn-outline-light btn-sm me-2" ng-click="vm.goToPage1()">Page 1</button>
+            <button class="btn btn-outline-light btn-sm me-2" ng-click="vm.goToPage2()">Page 2</button>
+            <button class="btn btn-light btn-sm" ng-click="vm.goToView()">View</button>
+        </div>
+    </div>
+
+    <div class="card-body p-4 bg-white">
+        <p class="text-muted small mb-4">Assign salary and designation to an existing employee record.</p>
+
+
+        <form name="salaryForm" novalidate>
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label class="form-label fw-bold">Employee Code</label>
+                    <div class="input-group">
+                        <span class="input-group-text bg-light text-secondary">#</span>
+                        <input type="number" class="form-control" ng-model="vm.salaryData.EmployeeCode" placeholder="ID Number" required />
+                    </div>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label class="form-label fw-bold">Full Name</label>
+                    <div class="input-group">
+                        <span class="input-group-text bg-light text-secondary">A-Z</span>
+                        <input type="text" class="form-control" ng-model="vm.salaryData.EmployeeName" placeholder="John Doe" required />
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label class="form-label fw-bold">Designation</label>
+                    <select class="form-select" ng-model="vm.salaryData.Designation" required>
+                        <option value="" disabled selected>Select Designation</option>
+                        <option ng-repeat="d in vm.designations" value="{{d}}">{{d}}</option>
+                        <option value="Other">Other</option>
+                    </select>
+                    <input type="text" class="form-control mt-2" ng-if="vm.salaryData.Designation === 'Other'" ng-model="vm.salaryData.Designation" placeholder="Enter custom designation" />
+                </div>
+
+                <div class="col-md-6 mb-4">
+                    <label class="form-label fw-bold">Monthly Salary</label>
+                    <div class="input-group">
+                        <span class="input-group-text bg-success text-white">$</span>
+                        <input type="number" class="form-control border-success" ng-model="vm.salaryData.Salary" placeholder="0.00" required />
+                    </div>
+                </div>
+            </div>
+
+            <hr class="text-muted opacity-25">
+
+            <div class="d-grid gap-2 d-md-flex justify-content-md-end mt-3">
+                <button type="reset" class="btn btn-light px-4 me-md-2" ng-click="vm.salaryData = {}">Clear Form</button>
+                <button type="button" class="btn btn-primary px-5 shadow-sm" ng-click="vm.saveSalary()" ng-disabled="salaryForm.$invalid">
+                    <span class="spinner-border spinner-border-sm me-1" role="status" aria-hidden="true" ng-if="vm.isSavingSalary"></span>
+                    Save Salary Details
+                </button>
+            </div>
+
+            
+            <div class="alert alert-success mt-3 py-2 border-0 shadow-sm" ng-if="vm.salarySuccess">
+                <i class="bi bi-check-circle-fill me-2"></i> {{vm.salarySuccess}}
+            </div>
+            <div class="alert alert-danger mt-3 py-2 border-0 shadow-sm" ng-if="vm.salaryError">
+                <i class="bi bi-exclamation-triangle-fill me-2"></i> {{vm.salaryError}}
+            </div>
+        </form>
+    </div>
+</div>
+
+

@@ -1,0 +1,112 @@
+﻿<div class="card shadow-sm border-0">
+    <div class="card-header bg-success text-white py-3 d-flex justify-content-between align-items-center">
+        <h4 class="mb-0"><i class="bi bi-person-plus-fill me-2"></i>New Employee Registration</h4>
+        <div>
+            <button class="btn btn-outline-light btn-sm me-2" ng-click="vm.goToPage1()">Page 1</button>
+            <button class="btn btn-outline-light btn-sm me-2" ng-click="vm.goToPage2()">Page 2</button>
+            <button class="btn btn-light btn-sm" ng-click="vm.goToView()">View</button>
+        </div>
+    </div>
+
+    <div class="card-body p-4">
+        <form name="employeeForm" ng-submit="vm.saveEmployee()" novalidate>
+
+            <div class="row g-3">
+                <div class="col-md-4">
+                    <label class="form-label fw-bold">Employee Code</label>
+                    <div class="input-group">
+                        <span class="input-group-text"><i class="bi bi-hash"></i></span>
+                        <input type="text" class="form-control" ng-model="vm.employee.EmployeeCode" placeholder="e.g. 1001" required />
+                    </div>
+                </div>
+                <div class="col-md-8">
+                    <label class="form-label fw-bold">Full Name</label>
+                    <div class="input-group">
+                        <span class="input-group-text"><i class="bi bi-person"></i></span>
+                        <input type="text" class="form-control" ng-model="vm.employee.EmployeeName" placeholder="Enter Full Name" required />
+                    </div>
+                </div>
+            </div>
+
+            <hr class="my-4 text-muted">
+
+            <div class="row g-3">
+                <div class="col-md-4">
+                    <label class="form-label fw-bold">Date of Birth</label>
+                    <input type="date" class="form-control" ng-model="vm.employee.DateOfBirth" required />
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label fw-bold">Joining Date</label>
+                    <input type="date" class="form-control" ng-model="vm.employee.JoiningDate" required />
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label fw-bold">Mobile Number</label>
+                    <div class="input-group">
+                        <span class="input-group-text"><i class="bi bi-telephone"></i></span>
+                        <input type="text" class="form-control" ng-model="vm.employee.MobileNumber" placeholder="01XXX-XXXXXX" required />
+                    </div>
+                </div>
+            </div>
+
+            <div class="row g-3 mt-2">
+                <div class="col-md-12">
+                    <label class="form-label fw-bold">Address</label>
+                    <textarea class="form-control" rows="2" ng-model="vm.employee.Address" placeholder="Street address, Apartment, etc."></textarea>
+                </div>
+            </div>
+
+            <hr class="my-4 text-muted">
+
+            <div class="row g-3">
+                <div class="col-md-4">
+                    <label class="form-label fw-bold">Division</label>
+                    <select class="form-select" ng-model="vm.employee.Division" ng-change="vm.onDivisionChange()" required>
+                        <option value="" disabled selected>Select Division</option>
+                        <option value="Dhaka">Dhaka</option>
+                        <option value="Chattogram">Chattogram</option>
+                        <option value="Rajshahi">Rajshahi</option>
+                        <option value="Khulna">Khulna</option>
+                        <option value="Sylhet">Sylhet</option>
+                        <option value="Barishal">Barishal</option>
+                        <option value="Rangpur">Rangpur</option>
+                        <option value="Mymensingh">Mymensingh</option>
+                    </select>
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label fw-bold">District</label>
+                    <select class="form-select" ng-model="vm.employee.District" required>
+                        <option value="" disabled selected>Select District</option>
+                        <option ng-repeat="d in vm.getDistricts()" value="{{d}}">{{d}}</option>
+                    </select>
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label fw-bold">Religion</label>
+                    <select class="form-select" ng-model="vm.employee.Religion" required>
+                        <option value="" disabled selected>Select Religion</option>
+                        <option value="Islam">Islam</option>
+                        <option value="Hindu">Hindu</option>
+                        <option value="Christian">Christian</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="mt-4 pt-3 border-top d-flex justify-content-end align-items-center">
+                <span class="text-danger me-auto small" ng-if="employeeForm.$invalid && employeeForm.$submitted">
+                    Please fill out all required fields.
+                </span>
+                <button type="button" class="btn btn-outline-secondary me-2" ng-click="vm.employee = {}">Reset</button>
+                <button type="button" class="btn btn-success px-5 shadow-sm" ng-click="vm.saveEmployee()" ng-disabled="employeeForm.$invalid">
+                    <i class="bi bi-save me-1"></i> Save Employee Record
+                </button>
+            </div>
+
+            <div class="alert alert-success mt-3 py-2" ng-if="vm.success">
+                <i class="bi bi-check-circle-fill me-2"></i> {{vm.success}}
+            </div>
+            <div class="alert alert-danger mt-3 py-2" ng-if="vm.error">
+                <i class="bi bi-exclamation-triangle-fill me-2"></i> {{vm.error}}
+            </div>
+        </form>
+    </div>
+</div>
